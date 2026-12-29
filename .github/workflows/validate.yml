@@ -1,0 +1,37 @@
+name: Validate project
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.8
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail \
+            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" \
+            -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          sudo install /tmp/godot/Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+
+      - name: Validate JSON metadata and required files
+        run: python3 scripts/ci/validate_project.py
+
+      - name: Import project and parse scripts
+        run: godot --headless --editor --path . --quit
+
+      - name: Launch main scene headlessly
+        run: godot --headless --path . --quit-after 3

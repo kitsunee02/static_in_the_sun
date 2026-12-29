@@ -1,0 +1,81 @@
+name: Build desktop and web
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: Linux
+            artifact: StaticInTheSun-Linux
+            output: builds/linux/
+          - preset: Windows
+            artifact: StaticInTheSun-Windows
+            output: builds/windows/
+          - preset: macOS
+            artifact: StaticInTheSun-macOS
+            output: builds/macos/
+          - preset: Web
+            artifact: StaticInTheSun-Web
+            output: builds/web/
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.8
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail \
+            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" \
+            -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          sudo install /tmp/godot/Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
+
+      - name: Install Godot export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.8.stable"
+          curl -L --fail \
+            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz" \
+            -o /tmp/godot-templates.tpz
+          mkdir -p /tmp/godot-templates
+          unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
+          cp -R /tmp/godot-templates/templates \
+            "$HOME/.local/share/godot/export_templates/4.8.stable/"
+
+      - name: Import project
+        run: godot --headless --editor --path . --quit
+
+      - name: Export ${{ matrix.preset }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "${{ matrix.output }}"
+          case "${{ matrix.preset }}" in
+            Linux)   target="builds/linux/StaticInTheSun.x86_64" ;;
+            Windows) target="builds/windows/StaticInTheSun.exe" ;;
+            macOS)   target="builds/macos/StaticInTheSun.zip" ;;
+            Web)     target="builds/web/index.html" ;;
+            *) echo "Unknown preset"; exit 2 ;;
+          esac
+          godot --headless --path . --export-release "${{ matrix.preset }}" "$target"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.output }}
+          if-no-files-found: error

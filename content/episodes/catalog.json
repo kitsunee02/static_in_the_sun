@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "episodes": [
+    {
+      "id": "the_sunrise",
+      "title": "Static in the Sun: The Sunrise",
+      "manifest": "res://content/episodes/the_sunrise/episode.json",
+      "status": "planned"
+    },
+    {
+      "id": "the_dawn",
+      "title": "Static in the Sun: The Dawn",
+      "manifest": "res://content/episodes/the_dawn/episode.json",
+      "status": "planned"
+    }
+  ]
+}
