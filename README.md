@@ -14,9 +14,6 @@
   <a href="https://github.com/kitsunee02/static_in_the_sun/releases">
     <img src="https://img.shields.io/badge/Download-View_Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="View Releases">
   </a>
-  <a href="https://github.com/kitsunee02/static_in_the_sun/releases">
-    <img src="https://img.shields.io/github/downloads/kitsunee02/static_in_the_sun/total?style=for-the-badge&logo=github&label=Downloads" alt="GitHub Downloads">
-  </a>
 </p>
 </div>
 
@@ -42,12 +39,6 @@ The world, characters, and narrative details are intentionally being kept under 
 </a>
 <a href="https://github.com/kitsunee02/static_in_the_sun/releases">
   <img src="https://img.shields.io/badge/Linux-Target-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux">
-</a>
-<a href="https://github.com/kitsunee02/static_in_the_sun/releases">
-  <img src="https://img.shields.io/badge/macOS-Target-555555?style=for-the-badge&logo=apple&logoColor=white" alt="macOS">
-</a>
-<a href="https://github.com/kitsunee02/static_in_the_sun/releases">
-  <img src="https://img.shields.io/badge/Web-Target-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web">
 </a>
 
 </div>
