@@ -1,122 +1,166 @@
+<div align="center">
+
 # Static in the Sun
 
-**A Kiyoyami Studios project**
+### A Kiyoyami Studio's Project
 
-A modular, top-down 2D game foundation built with Godot 4.8 and GDScript.
-The project is intended to grow into a series of standalone or connected
-installments, for example:
+<p>
+  <img src="https://img.shields.io/badge/Development-In_Progress-orange?style=for-the-badge" alt="In Development">
+  <img src="https://img.shields.io/badge/Godot-4.8-478CBF?style=for-the-badge&logo=godotengine&logoColor=white" alt="Godot 4.8">
+  <img src="https://img.shields.io/badge/GDScript-355570?style=for-the-badge" alt="GDScript">
+</p>
 
-- Static in the Sun
-- Static in the Sun: The Sunrise
-- Static in the Sun: The Dawn
+<p>
+  <a href="https://github.com/kitsunee02/static_in_the_sun/releases">
+    <img src="https://img.shields.io/badge/Download-View_Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="View Releases">
+  </a>
+  <a href="https://github.com/kitsunee02/static_in_the_sun/releases">
+    <img src="https://img.shields.io/github/downloads/kitsunee02/static_in_the_sun/total?style=for-the-badge&logo=github&label=Downloads" alt="GitHub Downloads">
+  </a>
+</p>
+</div>
 
-Those are content slots and working titles only. No story, characters, or
-episode content is assumed by this starter.
+---
 
-## Project goals
+## About
 
-- Keep game systems independent and replaceable.
-- Keep episodes in separate content folders with their own manifests.
-- Keep controls platform-neutral through shared input actions.
-- Keep saves under `user://`, never at hard-coded device paths.
-- Separate reusable framework code from franchise-specific content.
-- Make adding a new episode or a separate Kiyoyami Studios game predictable.
-- Build on GitHub Actions without requiring a local laptop.
+**Static in the Sun** is an upcoming independent top-down, pixel-art game developed by **Kiyoyami Studios**.
 
-## Engine baseline
+The project aims to deliver a distinctive visual identity, an engaging gameplay experience, and a story worth discovering.
 
-- Godot 4.8 stable
-- GDScript (not .NET/C#)
-- Compatibility renderer
-- Base viewport: 640 × 360
-- Landscape-first presentation
-- Pixel-art texture filtering
-
-Use Godot 4.8 for editor work and CI unless the repository is deliberately
-upgraded as a coordinated change.
-
-## Quick start
-
-1. Download or clone this repository.
-2. Open `project.godot` in Godot 4.8.
-3. Let Godot import the project.
-4. Run `scenes/main/main.tscn`.
-5. Move with WASD or arrow keys. Touch controls are created on touch devices.
-
-The room and player appearance are placeholders. The project is a code and
-architecture scaffold, not a finished game or an art pack.
-
-## Folder guide
-
-- `core/`: reusable game framework services.
-- `gameplay/`: game-facing components and mechanics.
-- `platform/`: platform detection and device-specific adapters.
-- `content/`: series identity, episode manifests and shared/episode content.
-- `scenes/`: application entry points and reusable scenes.
-- `assets/`: original and third-party art/audio/font files.
-- `modules/`: optional feature modules.
-- `docs/`: architecture and contribution guidance.
-- `.github/workflows/`: validation and build automation.
-
-## Add an installment
-
-1. Create a folder under `content/episodes/<episode_id>/`.
-2. Add an `episode.json` manifest.
-3. Add the episode ID and manifest path to `content/episodes/catalog.json`.
-4. Keep episode-specific scenes, maps, dialogue, audio and art inside that
-   episode folder.
-5. Put genuinely reusable assets in `content/shared/`.
-6. Keep shared mechanics in `core/` or `gameplay/`, not inside an episode.
-
-See `docs/EPISODES.md`.
-
-## Add a separate game
-
-For a separate intellectual property, duplicate this project as a new Godot
-project and update `content/series.json`, `branding/studio.json`,
-`project.godot`, the application identifier, and export presets. Keep the
-generic systems in `core/` and move series-specific material into `content/`.
-See `docs/ARCHITECTURE.md`.
+The world, characters, and narrative details are intentionally being kept under wraps.
 
 ## Platforms
 
-The project is structured for:
+<div align="center">
 
-- Android
-- Windows
-- Linux
-- macOS
-- Web
+<a href="https://github.com/kitsunee02/static_in_the_sun/releases">
+  <img src="https://img.shields.io/badge/Android-Target-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android">
+</a>
+<a href="https://github.com/kitsunee02/static_in_the_sun/releases">
+  <img src="https://img.shields.io/badge/Windows-Target-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
+</a>
+<a href="https://github.com/kitsunee02/static_in_the_sun/releases">
+  <img src="https://img.shields.io/badge/Linux-Target-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux">
+</a>
+<a href="https://github.com/kitsunee02/static_in_the_sun/releases">
+  <img src="https://img.shields.io/badge/macOS-Target-555555?style=for-the-badge&logo=apple&logoColor=white" alt="macOS">
+</a>
+<a href="https://github.com/kitsunee02/static_in_the_sun/releases">
+  <img src="https://img.shields.io/badge/Web-Target-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web">
+</a>
 
-The desktop workflow exports Windows, Linux, macOS and Web builds. Android has
-a separate workflow because it needs an Android SDK, JDK and export templates.
-iOS can be added with a macOS/Xcode runner. Console publishing requires the
-platform holder's approved SDK and access; this repository does not imply
-console certification or automatic console exports.
+</div>
 
-Godot's platform/export requirements can change. Check the official
-[Godot 4.8 export documentation](https://docs.godotengine.org/en/4.8/tutorials/export/)
-before adding a new target.
+*These are planned platforms. Actual availability depends on development and release progress.*
 
-## GitHub
+## Project Information
 
-- `Validate project` runs on pushes and pull requests.
-- `Build desktop and web` runs manually or for version tags.
-- `Build Android debug APK` is a manual workflow.
+| Specification | Details |
+|:--|:--|
+| Developer | Kiyoyami Studios |
+| Engine | Godot 4.8 Stable |
+| Language | GDScript |
+| Art Style | Pixel Art |
+| Camera | Top-Down |
+| Base Resolution | 640 × 360 |
+| Orientation | Landscape |
+| Renderer | Compatibility |
+| Status | In Development |
 
-Builds are uploaded as workflow artifacts. Release signing credentials must
-be stored in GitHub Actions secrets and must never be committed.
+## Development
 
-## Asset licensing
+This repository currently contains the initial project foundation and development framework.
 
-This is a public repository. Do not assume that an asset is reusable just
-because it is labelled free. Record the creator, source, license, attribution
-requirements and modifications in `assets/ASSET_CREDITS.md`. Third-party
-assets retain their own licenses. The source-code MIT license does not
-automatically relicense artwork, audio, fonts or trademarks.
+Some scenes, visuals, and gameplay elements are placeholders. Features and content will evolve throughout development.
+
+### Getting Started
+
+**Requirements**
+
+- Godot 4.8 Stable
+- Git (optional)
+
+**Setup**
+
+1. Clone or download this repository.
+2. Open `project.godot` using Godot 4.8.
+3. Allow Godot to import the project.
+4. Run the project from the editor.
+
+### Controls
+
+| Input | Action |
+|:--|:--|
+| WASD | Movement |
+| Arrow Keys | Movement |
+| Touchscreen | On-screen controls |
+
+Controls may change during development.
+
+## Project Structure
+
+<details>
+<summary><strong>View directory overview</strong></summary>
+
+| Directory | Purpose |
+|:--|:--|
+| `core/` | Reusable game framework services |
+| `gameplay/` | Gameplay components and mechanics |
+| `platform/` | Platform detection and adapters |
+| `content/` | Game identity and content |
+| `scenes/` | Main and reusable scenes |
+| `assets/` | Art, audio, and fonts |
+| `modules/` | Optional feature modules |
+| `docs/` | Documentation |
+| `.github/workflows/` | Automated validation and builds |
+
+</details>
+
+## Build Automation
+
+GitHub Actions is used for project validation and automated builds.
+
+| Workflow | Purpose |
+|:--|:--|
+| Validate Project | Basic project validation |
+| Build Desktop and Web | Desktop and Web exports |
+| Build Android Debug APK | Android debug build |
+
+Build artifacts are made available through GitHub Actions when the corresponding workflows complete successfully.
+
+## Releases
+
+Official builds and downloadable packages will be published on the GitHub Releases page.
+
+<div align="center">
+
+<a href="https://github.com/kitsunee02/static_in_the_sun/releases">
+  <img src="https://img.shields.io/badge/GET_THE_GAME-GitHub_Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Get the Game">
+</a>
+
+</div>
+
+## Asset Credits
+
+This project may contain original and third-party assets.
+
+Third-party resources retain their respective licenses and attribution requirements.
+
+See [`assets/ASSET_CREDITS.md`](assets/ASSET_CREDITS.md) for details.
 
 ## License
 
-The MIT license in `LICENSE` applies to the original source code in this
-repository unless a file or directory states otherwise. Assets may have
-separate licenses; see `assets/ASSET_CREDITS.md`.
+The original source code is licensed under the [MIT License](LICENSE).
+
+Artwork, audio, fonts, and third-party resources may have separate licenses. The MIT license does not automatically apply to those resources.
+
+---
+
+<div align="center">
+
+**Kiyoyami Studios**
+
+*More will be revealed in time.*
+
+</div>
